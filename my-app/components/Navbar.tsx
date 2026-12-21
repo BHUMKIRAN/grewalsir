@@ -6,6 +6,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, languages } from "@/data/navigation";
 
+const navClasses = {
+  bar: "flex h-[calc(92*var(--nav-unit))] items-center px-[calc(164*var(--nav-unit))] pl-[calc(90*var(--nav-unit))] text-[calc(13*var(--nav-unit))] text-[#15113a] [--nav-unit:calc(100cqw/1092)] max-[900px]:h-auto max-[900px]:flex-wrap max-[900px]:justify-between max-[900px]:px-5 max-[900px]:py-[14px] max-[900px]:text-[15px]",
+  links: "ml-[calc(76*var(--nav-unit))] flex flex-1 items-center max-[900px]:m-0 max-[900px]:mt-[14px] max-[900px]:hidden max-[900px]:basis-full max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[14px]",
+  menu: "m-0 flex list-none gap-[calc(24*var(--nav-unit))] p-0 max-[900px]:flex-col max-[900px]:gap-[14px]",
+};
+
 const Chevron = () => (
   <svg
     className="w-[calc(10*var(--nav-unit))] shrink-0 max-[900px]:w-[10px]"
@@ -23,7 +29,7 @@ export default function Navbar() {
 
   return (
     <header className="relative z-10 border-b border-[#b5b5b5] bg-white [container-type:inline-size]">
-      <nav className="flex h-[calc(92*var(--nav-unit))] items-center px-[calc(164*var(--nav-unit))] pl-[calc(90*var(--nav-unit))] text-[calc(13*var(--nav-unit))] text-[#15113a] [--nav-unit:calc(100cqw/1092)] max-[900px]:h-auto max-[900px]:flex-wrap max-[900px]:justify-between max-[900px]:px-5 max-[900px]:py-[14px] max-[900px]:text-[15px]">
+      <nav className={navClasses.bar}>
         <Link href="/" className="site-logo">
           <Image
             src="/images/logo.svg"
@@ -45,10 +51,8 @@ export default function Navbar() {
           ☰
         </button>
 
-        <div
-          className={`ml-[calc(76*var(--nav-unit))] flex flex-1 items-center max-[900px]:m-0 max-[900px]:mt-[14px] max-[900px]:hidden max-[900px]:basis-full max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[14px] ${open ? "max-[900px]:flex" : ""}`}
-        >
-          <ul className="m-0 flex list-none gap-[calc(24*var(--nav-unit))] p-0 max-[900px]:flex-col max-[900px]:gap-[14px]">
+        <div className={`${navClasses.links} ${open ? "max-[900px]:flex" : ""}`}>
+          <ul className={navClasses.menu}>
             {navItems.map((item) => (
               <li key={item.label} className="group relative">
                 <Link
