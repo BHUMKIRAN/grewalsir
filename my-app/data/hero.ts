@@ -8,7 +8,7 @@ export const heroData = {
     party: "/partylogo.png",
     messageAvatar: "/images/message-avatar.svg",
   },
-  titleDark: ["CANDIDATE OF THE", "city of wolverhampton"],
-  titleGreen: ["FOR CHAIRPERSON OF", "THE uk UNION", "COMMISSION"],
-  tagline: "Champion of Pan UK",
+  titleDark: ["A CANDIDATE FOR", "WOLVERHAMPTON"],
+  titleGreen: ["CITY COUNCIL"],
+  tagline: "Putting our community first",
 };

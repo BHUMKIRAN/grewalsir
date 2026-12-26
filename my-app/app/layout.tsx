@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Allura, DM_Sans, Roboto_Condensed } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 import "./globals.css";
 
@@ -11,7 +12,7 @@ const script = Allura({ subsets: ["latin"], weight: "400", variable: "--font-scr
 
 export const metadata: Metadata = {
   title: "Harry Grewal",
-  description: "A political leader ",
+  description: "Harry Grewal — candidate for Wolverhampton City Council, focused on listening to residents and working for local communities.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

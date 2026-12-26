@@ -1,115 +1,63 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navItems, languages } from "@/data/navigation";
-
-const navClasses = {
-  bar: "flex h-[calc(92*var(--nav-unit))] items-center px-[calc(164*var(--nav-unit))] pl-[calc(90*var(--nav-unit))] text-[calc(13*var(--nav-unit))] text-[#15113a] [--nav-unit:calc(100cqw/1092)] max-[900px]:h-auto max-[900px]:flex-wrap max-[900px]:justify-between max-[900px]:px-5 max-[900px]:py-[14px] max-[900px]:text-[15px]",
-  links: "ml-[calc(76*var(--nav-unit))] flex flex-1 items-center max-[900px]:m-0 max-[900px]:mt-[14px] max-[900px]:hidden max-[900px]:basis-full max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[14px]",
-  menu: "m-0 flex list-none gap-[calc(24*var(--nav-unit))] p-0 max-[900px]:flex-col max-[900px]:gap-[14px]",
-};
-
-const Chevron = () => (
-  <svg
-    className="w-[calc(10*var(--nav-unit))] shrink-0 max-[900px]:w-[10px]"
-    viewBox="0 0 10 6"
-    aria-hidden="true"
-  >
-    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
-  </svg>
-);
+import { navItems } from "@/data/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const language = languages[0];
 
   return (
-    <header className="relative z-10 border-b border-[#b5b5b5] bg-white [container-type:inline-size]">
-      <nav className={navClasses.bar}>
-        <Link href="/" className="site-logo">
-          <Image
-            src="/images/logo.svg"
-            alt="Raila Odinga"
-            width={142}
-            height={48}
-            priority
-            className="block h-auto w-[calc(142*var(--nav-unit))] max-[900px]:w-[142px]"
-          />
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_rgb(15_23_42_/_0.04)] backdrop-blur">
+      <nav aria-label="Main navigation" className="mx-auto flex min-h-[76px] max-w-7xl flex-wrap items-center justify-between gap-x-8 px-5 py-3 sm:px-8 lg:px-10">
+        <Link href="/" className="shrink-0 font-serif text-[21px] font-bold leading-none tracking-tight text-[#15243a] sm:text-2xl">
+          Harry Grewal
+          <span className="mt-1 block font-sans text-[9px] font-semibold tracking-[0.22em] text-[#087638] sm:text-[10px]">LEADERSHIP · SERVICE · UNITY</span>
         </Link>
 
         <button
           type="button"
-          className="hidden cursor-pointer border-0 bg-transparent text-[26px] max-[900px]:block"
-          aria-label="Toggle menu"
+          className="grid size-11 place-items-center rounded-md border border-slate-200 text-[#15243a] hover:bg-[#f3f8f4] lg:hidden"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="primary-navigation"
+          onClick={() => setOpen((value) => !value)}
         >
-          ☰
+          <span className="text-2xl leading-none" aria-hidden="true">{open ? "×" : "☰"}</span>
         </button>
 
-        <div className={`${navClasses.links} ${open ? "max-[900px]:flex" : ""}`}>
-          <ul className={navClasses.menu}>
-            {navItems.map((item) => (
-              <li key={item.label} className="group relative">
-                <Link
-                  href={item.href}
-                  className={`flex items-center gap-[calc(6*var(--nav-unit))] whitespace-nowrap hover:text-[#137333] max-[900px]:gap-[6px] ${pathname === item.href ? "text-[#137333]" : ""}`}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                  {item.children && <Chevron />}
-                </Link>
-
-                {item.children && (
-                  <ul className="absolute left-0 top-full m-0 hidden min-w-40 list-none rounded-lg bg-white py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.12)] group-hover:block group-focus-within:block max-[900px]:static max-[900px]:block max-[900px]:py-1">
-                    {item.children.map((child) => (
-                      <li key={child.label}>
-                        <Link
-                          className="block px-4 py-2 hover:bg-[#eef5ef] max-[900px]:px-3 max-[900px]:py-[6px]"
-                          href={child.href}
-                          onClick={() => setOpen(false)}
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
+        <div id="primary-navigation" className={`${open ? "flex" : "hidden"} w-full flex-col gap-4 pb-2 lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:justify-end lg:gap-7 lg:pb-0`}>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0 lg:flex-row lg:items-center lg:gap-6">
+            {navItems.map((item) => {
+              const active = pathname === item.href || item.children?.some((child) => pathname === child.href);
+              return (
+                <li key={item.label} className="group relative">
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center gap-2 rounded px-2 py-2 text-sm font-medium transition-colors hover:text-[#087638] lg:px-0 ${active ? "text-[#087638]" : "text-[#263449]"}`}
+                  >
+                    {item.label}
+                    {item.children && <span className="text-xs" aria-hidden="true">⌄</span>}
+                  </Link>
+                  {item.children && (
+                    <ul className="m-0 list-none border-l border-[#dce9de] py-1 pl-3 lg:absolute lg:left-0 lg:top-full lg:hidden lg:min-w-44 lg:rounded-lg lg:border lg:border-slate-100 lg:bg-white lg:p-2 lg:shadow-lg lg:group-hover:block lg:group-focus-within:block">
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link href={child.href} onClick={() => setOpen(false)} className="block rounded px-3 py-2 text-sm text-[#263449] hover:bg-[#f1f7f2] hover:text-[#087638]">
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-
-          <button
-            type="button"
-            className="ml-auto flex h-[calc(40*var(--nav-unit))] w-[calc(119*var(--nav-unit))] items-center gap-[calc(6*var(--nav-unit))] rounded-full border-0 bg-white px-[calc(10*var(--nav-unit))] pl-[calc(6*var(--nav-unit))] font-medium text-inherit shadow-[0_2px_10px_rgb(0_0_0_/_0.08)] max-[900px]:ml-0 max-[900px]:h-10 max-[900px]:w-auto max-[900px]:gap-2 max-[900px]:px-3 max-[900px]:pl-2"
-          >
-            <Image
-              src={language.flag}
-              alt=""
-              width={26}
-              height={26}
-              className="h-[calc(26*var(--nav-unit))] w-[calc(26*var(--nav-unit))] rounded-full max-[900px]:h-[26px] max-[900px]:w-[26px]"
-            />
-            <span>{language.label}</span>
-            <span className="ml-auto">
-              <Chevron />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="ml-[calc(19*var(--nav-unit))] grid h-[calc(39*var(--nav-unit))] w-[calc(38*var(--nav-unit))] cursor-pointer place-items-center rounded-[calc(5*var(--nav-unit))] border-0 bg-[#dce9de] text-inherit max-[900px]:ml-0 max-[900px]:h-10 max-[900px]:w-10"
-            aria-label="Search"
-          >
-            <svg className="w-[calc(13*var(--nav-unit))] max-[900px]:w-[15px]" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
-          </button>
         </div>
       </nav>
     </header>
